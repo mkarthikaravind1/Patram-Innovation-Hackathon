@@ -4,34 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Patram Trust</title>
+<title>Patram Trust: invoice checking</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div>
-    <h1>Patram Trust</h1>
-    <p>Reads an invoice, then says which answers you can use without checking.</p>
-  </div>
-  <div class="pick">
-    <label>Sample page <select id="sample"></select></label>
-    <label class="button" id="uploadLabel">Read my invoice<input type="file" id="upload" accept="image/*" hidden></label>
-  </div>
+  <a class="brand" href="#start">Patram Trust</a>
+  <nav aria-label="Pages">
+    <a href="#start" id="checkLink">Check an invoice</a>
+    <a href="#results" id="resultsLink">Results</a>
+  </nav>
 </header>
-<main>
-  <figure><img id="page" alt="Invoice being read"><figcaption id="source"></figcaption></figure>
-  <section>
-    <p id="message" role="status"></p>
-    <div id="counts"></div>
-    <ul id="fields"></ul>
-    <button id="save" disabled>Download verified data</button>
-  </section>
+
+<main id="startView" hidden>
+  <div class="intro">
+    <h1 tabindex="-1">Check only the invoice fields that need you</h1>
+    <p>Patram Trust reads an Indian GST invoice, then shows which values it accepts and which ones a person must verify.</p>
+    <ol>
+      <li><b>Choose an invoice</b><span id="chooseHelp">Pick a sample below.</span></li>
+      <li><b>Check the fields marked Review</b>Compare them with the invoice.</li>
+      <li><b>Download the data</b>Save the checked values.</li>
+    </ol>
+  </div>
+  <div class="start-body">
+    <section id="uploadPanel" class="upload" hidden>
+      <div>
+        <h2>Upload your invoice</h2>
+        <p>Drop a JPG or PNG here, or choose a file. Reading takes about 30 seconds.</p>
+      </div>
+      <label class="button">Choose a file<input type="file" id="upload" accept="image/*"></label>
+    </section>
+    <section>
+      <h2>Start with one of these samples</h2>
+      <div id="primary"></div>
+      <h3 class="more-title">Other page conditions</h3>
+      <div id="featured"></div>
+      <button type="button" class="secondary" id="samplesToggle" aria-expanded="false" aria-controls="samples"></button>
+      <div id="samples" hidden></div>
+    </section>
+    <section id="replayNote" class="own" hidden>
+      <h2>Want to check your own invoice?</h2>
+      <p>This demo replays saved Patram 1.5 reads. Reading new invoices needs a GPU.</p>
+      <p>On a computer with a 16 GB GPU, get the project from <a href="https://github.com/mkarthikaravind1/Patram-Innovation-Hackathon">GitHub</a> and start it with <code>python -m server.app --gpu</code>. An upload box then appears on this page.</p>
+    </section>
+  </div>
 </main>
-<footer>
-  <label for="dial"><strong>Trust dial</strong> <span id="dialText"></span></label>
-  <div class="dial"><span>Accept more</span><input type="range" id="dial" min="0" max="1" step="0.005"><span>Check more</span></div>
-  <p id="tradeoff"></p>
-</footer>
+
+<div id="checkView" hidden>
+  <main>
+    <div class="invoice-head">
+      <a href="#start" class="back">Choose another invoice</a>
+      <h1 id="sampleName" tabindex="-1"></h1>
+      <p id="summary"></p>
+      <p id="summaryNote" hidden>Demo only: this line compares Patram's output with the sample's known correct answers.</p>
+    </div>
+    <figure>
+      <div class="page" id="pageBox"><img id="page" alt="Invoice being checked"></div>
+      <figcaption><span id="source"></span><button type="button" class="link" id="pageToggle" aria-expanded="true" aria-controls="pageBox">Hide invoice</button><a id="fullSize" target="_blank" rel="noopener">Open full size</a></figcaption>
+    </figure>
+    <section class="answers" aria-label="Extracted fields">
+      <div class="answers-body">
+        <div class="headline" id="headline" role="status"><h2 id="headlineText"></h2><p id="headlineHelp"></p></div>
+        <div id="progressBox" hidden><progress id="progress" aria-labelledby="progressText"></progress><span id="progressText"></span></div>
+        <p id="message" role="status"></p>
+        <ul id="toCheck"></ul>
+        <div id="restBox" hidden>
+          <h3>Accepted or not found</h3>
+          <p class="rest-help">Accept means the checks passed at this dial setting. It is not a guarantee, so open a line to see the reason.</p>
+          <ul id="rest"></ul>
+        </div>
+      </div>
+      <div class="save"><button type="button" id="save" aria-describedby="saveNote" disabled>Download verified data</button><span id="saveNote"></span></div>
+    </section>
+  </main>
+  <section id="dialBand" aria-label="Trust dial">
+    <div class="setting">
+      <div class="setting-head">
+        <label for="dial">Trust dial</label>
+        <span id="dialText">Recommended setting</span>
+        <button type="button" class="link" id="dialReset" hidden>Use recommended</button>
+      </div>
+      <div class="slider"><div><span>Accept more</span><small>fewer checks</small></div><input type="range" id="dial" min="0" max="1" step="0.005"><div><span>Check more</span><small>fewer errors</small></div></div>
+      <p id="dialEffect"></p>
+      <p id="dialHelp">Moving the dial can change which fields need review. Values you confirmed are kept.</p>
+    </div>
+    <div class="outcome">
+      <div class="share-labels"><span><b id="acceptedShare"></b> accepted</span><span><b id="personShare"></b> sent to a person</span></div>
+      <div class="bar" aria-hidden="true"><div id="acceptedBar"></div></div>
+      <p id="measured"></p>
+    </div>
+    <p class="wrong"><b id="wrongCount"></b> <span id="wrongText"></span></p>
+  </section>
+</div>
+
+<main id="resultsView" hidden></main>
+<p id="loadError" role="alert"></p>
 <script type="module" src="app.js"></script>
 </body>
 </html>

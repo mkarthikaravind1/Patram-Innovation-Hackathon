@@ -37,7 +37,13 @@ python scripts/read_one.py path/to/invoice.jpg
 python -m server.app          # replays saved Patram reads, no GPU needed
 python -m server.app --gpu    # also reads your own images
 ```
-Open http://127.0.0.1:8000. The trust dial changes how cautious the system is and shows the measured effect on the test pages. A person corrects only the flagged fields, then downloads the verified data.
+Open http://127.0.0.1:8000. The trust dial changes how cautious the system is and shows the measured effect on the test pages. A person corrects only the flagged fields, then downloads the verified data. The Results tab shows the numbers from `results/*_report.json`.
+
+To build the same page as a static site with no server, for example for Cloudflare Pages:
+```bash
+python scripts/build_static_demo.py    # writes demo_site/ and demo_site.zip
+```
+It replays the saved GST test, handwriting and multi-rate reads. The browser works out status, trade-off and GSTIN checks with the same logic as the Python code. Reading new invoices still needs the GPU server.
 
 ## Data
 - **Synthetic GST invoices:** nine conditions (clean, blur, skew, photocopy, low resolution, missing field, obscured field, wrong total, injected instruction). One layout appears only in the test split. GSTINs are built so they cannot belong to a real taxpayer.

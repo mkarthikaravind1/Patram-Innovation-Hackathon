@@ -10,6 +10,7 @@ async function call(path, options) {
 }
 
 export const info = () => call("info");
+export const results = () => call("results");
 export const sample = (id, threshold) => call(`samples/${id}?threshold=${threshold}`);
 export const imageUrl = (id) => `${BASE}/samples/${id}/image`;
 export const tradeoff = (threshold) => call(`tradeoff?threshold=${threshold}`);

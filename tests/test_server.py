@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import sys
 
@@ -47,6 +48,14 @@ def test_dial_and_check():
     loose, strict = (c.get(f"/api/tradeoff?threshold={t}").json()["full"] for t in (0, 0.99))
     assert loose["accepted_share"] > strict["accepted_share"]
     assert c.post("/api/check", json={"seller_gstin": "27AAPFU0939F1ZV"}).json()["rules"]["seller_gstin"] == "pass"
+
+
+def test_results_come_from_the_reports():
+    sets = {s["name"]: s for s in client().get("/api/results").json()}
+    with open(os.path.join(RESULTS, "gst_report.json")) as fh:
+        report = json.load(fh)
+    assert sets["gst"]["full"] == report["methods"]["complete"] and sets["gst"]["raw"] == report["methods"]["raw"]
+    assert {"gst", "cord", "handwriting_styles", "multi_rate"} <= set(sets)
 
 
 def test_oversized_upload_is_refused():

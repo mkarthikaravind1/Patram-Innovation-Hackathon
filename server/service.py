@@ -3,13 +3,14 @@ import json
 import os
 
 from patram_trust import synthetic
-from patram_trust.decide import ABSTAIN, ACCEPT, FINAL, REVIEW, score_fields, status
+from patram_trust.decide import ABSTAIN, ACCEPT, DESCRIPTIONS, FINAL, REVIEW, score_fields, status
 from patram_trust.metrics import flatten, pick_threshold, summarise
 from patram_trust.reading import read_document
 from patram_trust.schemas import GST
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SOURCES = ("gst_test", "gst_dev", "handwriting_styles_test", "handwritten_test", "multi_rate_test")
+REPORTS = ("gst", "handwriting_styles", "multi_rate", "handwritten", "cord")
 
 
 def _load(path):
@@ -22,6 +23,7 @@ def _load(path):
 class TrustService:
     def __init__(self, results, reader=None):
         self.reader = reader
+        self.results_dir = results
         data = {s: _load(os.path.join(results, f"{s}.jsonl")) for s in SOURCES}
         self.dev = data["gst_dev"]
         if not self.dev:
@@ -78,6 +80,22 @@ class TrustService:
         pick = lambda s: {k: s[k] for k in keep}
         return {"full": pick(summarise(self.items[FINAL], threshold)), "raw": pick(summarise(self.items["raw"], 0.0)),
                 "pages": self.measured_pages, "measured_on": self.measured_on}
+
+    def results(self):
+        """Numbers for the Results page, read from the reports that scripts/evaluate.py writes."""
+        out = []
+        for name in REPORTS:
+            path = os.path.join(self.results_dir, f"{name}_report.json")
+            if not os.path.exists(path):
+                continue
+            with open(path) as fh:
+                r = json.load(fh)
+            out.append({"name": name, "test_pages": r["test_pages"], "raw": r["methods"]["raw"], "full": r["methods"][FINAL],
+                        "steps": [{"label": DESCRIPTIONS[m], "accepted_share": s["accepted_share"], "silent_errors": s["silent_errors"]}
+                                  for m, s in r["methods"].items()],
+                        "conditions": [{"name": c, "raw_errors": s["raw"]["silent_errors"], "accepted_share": s["full"]["accepted_share"],
+                                        "silent_errors": s["full"]["silent_errors"]} for c, s in r["conditions"].items()]})
+        return out
 
     @staticmethod
     def check(values):

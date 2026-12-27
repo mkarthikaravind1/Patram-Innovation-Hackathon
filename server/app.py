@@ -42,6 +42,10 @@ def create_app(service):
     def tradeoff(threshold: float):
         return service.tradeoff(threshold)
 
+    @app.get("/api/results")
+    def results():
+        return service.results()
+
     @app.post("/api/check")
     def check(values: dict):
         return service.check(values)
