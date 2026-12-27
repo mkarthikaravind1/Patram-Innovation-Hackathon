@@ -1,0 +1,229 @@
+{
+ "target_error": 0.0,
+ "dev_pages": 40,
+ "test_pages": 80,
+ "methods": {
+  "raw": {
+   "threshold": 0.0,
+   "fields": 198,
+   "accepted": 198,
+   "silent_errors": 50,
+   "to_person": 0,
+   "accepted_share": 1.0,
+   "person_share": 0.0,
+   "error_rate": 0.25252525252525254,
+   "error_upper_95": 0.31735804382584915,
+   "correctly_not_found": 42,
+   "abstained_but_present": 0
+  },
+  "confidence": {
+   "threshold": 0.9975,
+   "fields": 198,
+   "accepted": 19,
+   "silent_errors": 2,
+   "to_person": 179,
+   "accepted_share": 0.09595959595959595,
+   "person_share": 0.9040404040404041,
+   "error_rate": 0.10526315789473684,
+   "error_upper_95": 0.31394550494841694,
+   "correctly_not_found": 42,
+   "abstained_but_present": 0
+  },
+  "agreement": {
+   "threshold": 0.8676,
+   "fields": 200,
+   "accepted": 92,
+   "silent_errors": 10,
+   "to_person": 108,
+   "accepted_share": 0.46,
+   "person_share": 0.54,
+   "error_rate": 0.10869565217391304,
+   "error_upper_95": 0.1886395788519138,
+   "correctly_not_found": 40,
+   "abstained_but_present": 0
+  },
+  "rules": {
+   "threshold": 0.715,
+   "fields": 200,
+   "accepted": 118,
+   "silent_errors": 8,
+   "to_person": 82,
+   "accepted_share": 0.59,
+   "person_share": 0.41000000000000003,
+   "error_rate": 0.06779661016949153,
+   "error_upper_95": 0.1280967417165986,
+   "correctly_not_found": 40,
+   "abstained_but_present": 0
+  },
+  "full": {
+   "threshold": 0.715,
+   "fields": 200,
+   "accepted": 124,
+   "silent_errors": 10,
+   "to_person": 76,
+   "accepted_share": 0.62,
+   "person_share": 0.38,
+   "error_rate": 0.08064516129032258,
+   "error_upper_95": 0.14210078014381933,
+   "correctly_not_found": 40,
+   "abstained_but_present": 0
+  },
+  "complete": {
+   "threshold": 0.715,
+   "fields": 200,
+   "accepted": 124,
+   "silent_errors": 10,
+   "to_person": 76,
+   "accepted_share": 0.62,
+   "person_share": 0.38,
+   "error_rate": 0.08064516129032258,
+   "error_upper_95": 0.14210078014381933,
+   "correctly_not_found": 40,
+   "abstained_but_present": 0
+  }
+ },
+ "conditions": {
+  "cord": {
+   "raw": {
+    "fields": 198,
+    "accepted": 198,
+    "silent_errors": 50,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.25252525252525254,
+    "error_upper_95": 0.31735804382584915,
+    "correctly_not_found": 42,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 200,
+    "accepted": 124,
+    "silent_errors": 10,
+    "to_person": 76,
+    "accepted_share": 0.62,
+    "person_share": 0.38,
+    "error_rate": 0.08064516129032258,
+    "error_upper_95": 0.14210078014381933,
+    "correctly_not_found": 40,
+    "abstained_but_present": 0
+   }
+  }
+ },
+ "failures": [
+  {
+   "doc": "cord-test-012",
+   "condition": "cord",
+   "field": "subtotal",
+   "truth": null,
+   "value": "120000",
+   "score": 0.9536,
+   "reasons": [
+    "rule check: pass"
+   ],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-012",
+   "condition": "cord",
+   "field": "tax",
+   "truth": null,
+   "value": "0",
+   "score": 0.9911,
+   "reasons": [
+    "rule check: pass"
+   ],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-014",
+   "condition": "cord",
+   "field": "tax",
+   "truth": "25585",
+   "value": "17850",
+   "score": 0.8389,
+   "reasons": [],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-018",
+   "condition": "cord",
+   "field": "subtotal",
+   "truth": null,
+   "value": "156000",
+   "score": 0.9434,
+   "reasons": [],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-018",
+   "condition": "cord",
+   "field": "tax",
+   "truth": null,
+   "value": "156000",
+   "score": 0.9431,
+   "reasons": [],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-021",
+   "condition": "cord",
+   "field": "subtotal",
+   "truth": null,
+   "value": "35000",
+   "score": 0.9579,
+   "reasons": [
+    "two reads disagree",
+    "confirmed by enlarged re-read",
+    "rule check: pass"
+   ],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-021",
+   "condition": "cord",
+   "field": "tax",
+   "truth": null,
+   "value": "3000",
+   "score": 0.9705,
+   "reasons": [
+    "two reads disagree",
+    "confirmed by enlarged re-read",
+    "rule check: pass"
+   ],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-037",
+   "condition": "cord",
+   "field": "total",
+   "truth": null,
+   "value": "20000",
+   "score": 0.9766,
+   "reasons": [],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-051",
+   "condition": "cord",
+   "field": "total",
+   "truth": "334000",
+   "value": "334011",
+   "score": 0.9865,
+   "reasons": [
+    "rule check: pass"
+   ],
+   "contested": false
+  },
+  {
+   "doc": "cord-test-057",
+   "condition": "cord",
+   "field": "total",
+   "truth": null,
+   "value": "42000",
+   "score": 0.9629,
+   "reasons": [],
+   "contested": false
+  }
+ ]
+}

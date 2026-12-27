@@ -1,0 +1,114 @@
+{
+ "target_error": 0.0,
+ "dev_pages": 54,
+ "test_pages": 12,
+ "methods": {
+  "raw": {
+   "threshold": 0.0,
+   "fields": 108,
+   "accepted": 108,
+   "silent_errors": 41,
+   "to_person": 0,
+   "accepted_share": 1.0,
+   "person_share": 0.0,
+   "error_rate": 0.37962962962962965,
+   "error_upper_95": 0.4738006274851435,
+   "correctly_not_found": 0,
+   "abstained_but_present": 0
+  },
+  "confidence": {
+   "threshold": 0.9956,
+   "fields": 108,
+   "accepted": 36,
+   "silent_errors": 5,
+   "to_person": 72,
+   "accepted_share": 0.3333333333333333,
+   "person_share": 0.6666666666666667,
+   "error_rate": 0.1388888888888889,
+   "error_upper_95": 0.28659851280393195,
+   "correctly_not_found": 0,
+   "abstained_but_present": 0
+  },
+  "agreement": {
+   "threshold": 0.9933,
+   "fields": 108,
+   "accepted": 34,
+   "silent_errors": 4,
+   "to_person": 74,
+   "accepted_share": 0.3148148148148148,
+   "person_share": 0.6851851851851851,
+   "error_rate": 0.11764705882352941,
+   "error_upper_95": 0.26621174796298774,
+   "correctly_not_found": 0,
+   "abstained_but_present": 0
+  },
+  "rules": {
+   "threshold": 0.857,
+   "fields": 108,
+   "accepted": 41,
+   "silent_errors": 0,
+   "to_person": 67,
+   "accepted_share": 0.37962962962962965,
+   "person_share": 0.6203703703703703,
+   "error_rate": 0.0,
+   "error_upper_95": 0.08567044886890744,
+   "correctly_not_found": 0,
+   "abstained_but_present": 0
+  },
+  "full": {
+   "threshold": 0.857,
+   "fields": 108,
+   "accepted": 47,
+   "silent_errors": 0,
+   "to_person": 61,
+   "accepted_share": 0.4351851851851852,
+   "person_share": 0.5648148148148149,
+   "error_rate": 0.0,
+   "error_upper_95": 0.0755601711983887,
+   "correctly_not_found": 0,
+   "abstained_but_present": 0
+  },
+  "complete": {
+   "threshold": 0.857,
+   "fields": 92,
+   "accepted": 91,
+   "silent_errors": 0,
+   "to_person": 1,
+   "accepted_share": 0.9891304347826086,
+   "person_share": 0.010869565217391353,
+   "error_rate": 0.0,
+   "error_upper_95": 0.04050543221539915,
+   "correctly_not_found": 16,
+   "abstained_but_present": 0
+  }
+ },
+ "conditions": {
+  "multi_rate": {
+   "raw": {
+    "fields": 108,
+    "accepted": 108,
+    "silent_errors": 41,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.37962962962962965,
+    "error_upper_95": 0.4738006274851435,
+    "correctly_not_found": 0,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 92,
+    "accepted": 91,
+    "silent_errors": 0,
+    "to_person": 1,
+    "accepted_share": 0.9891304347826086,
+    "person_share": 0.010869565217391353,
+    "error_rate": 0.0,
+    "error_upper_95": 0.04050543221539915,
+    "correctly_not_found": 16,
+    "abstained_but_present": 0
+   }
+  }
+ },
+ "failures": []
+}

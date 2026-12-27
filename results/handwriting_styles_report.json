@@ -1,0 +1,400 @@
+{
+ "target_error": 0.0,
+ "dev_pages": 54,
+ "test_pages": 24,
+ "methods": {
+  "raw": {
+   "threshold": 0.0,
+   "fields": 190,
+   "accepted": 190,
+   "silent_errors": 48,
+   "to_person": 0,
+   "accepted_share": 1.0,
+   "person_share": 0.0,
+   "error_rate": 0.25263157894736843,
+   "error_upper_95": 0.3189008637222044,
+   "correctly_not_found": 26,
+   "abstained_but_present": 0
+  },
+  "confidence": {
+   "threshold": 0.9956,
+   "fields": 190,
+   "accepted": 44,
+   "silent_errors": 0,
+   "to_person": 146,
+   "accepted_share": 0.23157894736842105,
+   "person_share": 0.7684210526315789,
+   "error_rate": 0.0,
+   "error_upper_95": 0.08029831778201396,
+   "correctly_not_found": 26,
+   "abstained_but_present": 0
+  },
+  "agreement": {
+   "threshold": 0.9933,
+   "fields": 190,
+   "accepted": 59,
+   "silent_errors": 0,
+   "to_person": 131,
+   "accepted_share": 0.3105263157894737,
+   "person_share": 0.6894736842105262,
+   "error_rate": 0.0,
+   "error_upper_95": 0.061131479784092065,
+   "correctly_not_found": 26,
+   "abstained_but_present": 0
+  },
+  "rules": {
+   "threshold": 0.857,
+   "fields": 190,
+   "accepted": 107,
+   "silent_errors": 0,
+   "to_person": 83,
+   "accepted_share": 0.5631578947368421,
+   "person_share": 0.4368421052631579,
+   "error_rate": 0.0,
+   "error_upper_95": 0.03465846757895952,
+   "correctly_not_found": 26,
+   "abstained_but_present": 0
+  },
+  "full": {
+   "threshold": 0.857,
+   "fields": 185,
+   "accepted": 135,
+   "silent_errors": 0,
+   "to_person": 50,
+   "accepted_share": 0.7297297297297297,
+   "person_share": 0.2702702702702703,
+   "error_rate": 0.0,
+   "error_upper_95": 0.027668940720936664,
+   "correctly_not_found": 31,
+   "abstained_but_present": 0
+  },
+  "complete": {
+   "threshold": 0.857,
+   "fields": 183,
+   "accepted": 139,
+   "silent_errors": 0,
+   "to_person": 44,
+   "accepted_share": 0.7595628415300546,
+   "person_share": 0.2404371584699454,
+   "error_rate": 0.0,
+   "error_upper_95": 0.026894126080917603,
+   "correctly_not_found": 33,
+   "abstained_but_present": 0
+  }
+ },
+ "conditions": {
+  "architects-daughter": {
+   "raw": {
+    "fields": 16,
+    "accepted": 16,
+    "silent_errors": 4,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.25,
+    "error_upper_95": 0.4949876892939865,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 16,
+    "accepted": 12,
+    "silent_errors": 0,
+    "to_person": 4,
+    "accepted_share": 0.75,
+    "person_share": 0.25,
+    "error_rate": 0.0,
+    "error_upper_95": 0.2425007574992425,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   }
+  },
+  "caveat": {
+   "raw": {
+    "fields": 14,
+    "accepted": 14,
+    "silent_errors": 3,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.21428571428571427,
+    "error_upper_95": 0.4758972377320828,
+    "correctly_not_found": 4,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 14,
+    "accepted": 12,
+    "silent_errors": 0,
+    "to_person": 2,
+    "accepted_share": 0.8571428571428571,
+    "person_share": 0.1428571428571429,
+    "error_rate": 0.0,
+    "error_upper_95": 0.2425007574992425,
+    "correctly_not_found": 4,
+    "abstained_but_present": 0
+   }
+  },
+  "cedarville-cursive": {
+   "raw": {
+    "fields": 18,
+    "accepted": 18,
+    "silent_errors": 7,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.3888888888888889,
+    "error_upper_95": 0.6138133141934383,
+    "correctly_not_found": 0,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 15,
+    "accepted": 9,
+    "silent_errors": 0,
+    "to_person": 6,
+    "accepted_share": 0.6,
+    "person_share": 0.4,
+    "error_rate": 0.0,
+    "error_upper_95": 0.2991527535509594,
+    "correctly_not_found": 3,
+    "abstained_but_present": 0
+   }
+  },
+  "gochi-hand": {
+   "raw": {
+    "fields": 17,
+    "accepted": 17,
+    "silent_errors": 7,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.4117647058823529,
+    "error_upper_95": 0.6399492561448445,
+    "correctly_not_found": 1,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 15,
+    "accepted": 8,
+    "silent_errors": 0,
+    "to_person": 7,
+    "accepted_share": 0.5333333333333333,
+    "person_share": 0.4666666666666667,
+    "error_rate": 0.0,
+    "error_upper_95": 0.3244156195108769,
+    "correctly_not_found": 3,
+    "abstained_but_present": 0
+   }
+  },
+  "handlee": {
+   "raw": {
+    "fields": 14,
+    "accepted": 14,
+    "silent_errors": 0,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.0,
+    "error_upper_95": 0.21531701192718142,
+    "correctly_not_found": 4,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 14,
+    "accepted": 14,
+    "silent_errors": 0,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.0,
+    "error_upper_95": 0.21531701192718142,
+    "correctly_not_found": 4,
+    "abstained_but_present": 0
+   }
+  },
+  "homemade-apple": {
+   "raw": {
+    "fields": 18,
+    "accepted": 18,
+    "silent_errors": 7,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.3888888888888889,
+    "error_upper_95": 0.6138133141934383,
+    "correctly_not_found": 0,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 16,
+    "accepted": 11,
+    "silent_errors": 0,
+    "to_person": 5,
+    "accepted_share": 0.6875,
+    "person_share": 0.3125,
+    "error_rate": 0.0,
+    "error_upper_95": 0.2588400172488141,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   }
+  },
+  "indie-flower": {
+   "raw": {
+    "fields": 15,
+    "accepted": 15,
+    "silent_errors": 4,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.26666666666666666,
+    "error_upper_95": 0.5195088965768675,
+    "correctly_not_found": 3,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 15,
+    "accepted": 11,
+    "silent_errors": 0,
+    "to_person": 4,
+    "accepted_share": 0.7333333333333333,
+    "person_share": 0.2666666666666667,
+    "error_rate": 0.0,
+    "error_upper_95": 0.2588400172488141,
+    "correctly_not_found": 3,
+    "abstained_but_present": 0
+   }
+  },
+  "kalam": {
+   "raw": {
+    "fields": 16,
+    "accepted": 16,
+    "silent_errors": 4,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.25,
+    "error_upper_95": 0.4949876892939865,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 16,
+    "accepted": 13,
+    "silent_errors": 0,
+    "to_person": 3,
+    "accepted_share": 0.8125,
+    "person_share": 0.1875,
+    "error_rate": 0.0,
+    "error_upper_95": 0.22810184305529166,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   }
+  },
+  "nothing-you-could-do": {
+   "raw": {
+    "fields": 14,
+    "accepted": 14,
+    "silent_errors": 4,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.2857142857142857,
+    "error_upper_95": 0.546495411724844,
+    "correctly_not_found": 4,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 14,
+    "accepted": 7,
+    "silent_errors": 0,
+    "to_person": 7,
+    "accepted_share": 0.5,
+    "person_share": 0.5,
+    "error_rate": 0.0,
+    "error_upper_95": 0.35433884297520657,
+    "correctly_not_found": 4,
+    "abstained_but_present": 0
+   }
+  },
+  "patrick-hand": {
+   "raw": {
+    "fields": 16,
+    "accepted": 16,
+    "silent_errors": 1,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.0625,
+    "error_upper_95": 0.2832926836802987,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 16,
+    "accepted": 16,
+    "silent_errors": 0,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.0,
+    "error_upper_95": 0.19361341827271994,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   }
+  },
+  "reenie-beanie": {
+   "raw": {
+    "fields": 16,
+    "accepted": 16,
+    "silent_errors": 3,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.1875,
+    "error_upper_95": 0.4300935986845823,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 16,
+    "accepted": 13,
+    "silent_errors": 0,
+    "to_person": 3,
+    "accepted_share": 0.8125,
+    "person_share": 0.1875,
+    "error_rate": 0.0,
+    "error_upper_95": 0.22810184305529166,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   }
+  },
+  "shadows-into-light": {
+   "raw": {
+    "fields": 16,
+    "accepted": 16,
+    "silent_errors": 4,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.25,
+    "error_upper_95": 0.4949876892939865,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 16,
+    "accepted": 13,
+    "silent_errors": 0,
+    "to_person": 3,
+    "accepted_share": 0.8125,
+    "person_share": 0.1875,
+    "error_rate": 0.0,
+    "error_upper_95": 0.22810184305529166,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   }
+  }
+ },
+ "failures": []
+}

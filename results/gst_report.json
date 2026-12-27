@@ -1,0 +1,335 @@
+{
+ "target_error": 0.0,
+ "dev_pages": 54,
+ "test_pages": 126,
+ "methods": {
+  "raw": {
+   "threshold": 0.0,
+   "fields": 996,
+   "accepted": 996,
+   "silent_errors": 194,
+   "to_person": 0,
+   "accepted_share": 1.0,
+   "person_share": 0.0,
+   "error_rate": 0.19477911646586346,
+   "error_upper_95": 0.22052800793719587,
+   "correctly_not_found": 138,
+   "abstained_but_present": 0
+  },
+  "confidence": {
+   "threshold": 0.9956,
+   "fields": 996,
+   "accepted": 385,
+   "silent_errors": 0,
+   "to_person": 611,
+   "accepted_share": 0.3865461847389558,
+   "person_share": 0.6134538152610443,
+   "error_rate": 0.0,
+   "error_upper_95": 0.009879601359525316,
+   "correctly_not_found": 138,
+   "abstained_but_present": 0
+  },
+  "agreement": {
+   "threshold": 0.9933,
+   "fields": 996,
+   "accepted": 413,
+   "silent_errors": 1,
+   "to_person": 583,
+   "accepted_share": 0.4146586345381526,
+   "person_share": 0.5853413654618473,
+   "error_rate": 0.002421307506053269,
+   "error_upper_95": 0.013586419205195262,
+   "correctly_not_found": 138,
+   "abstained_but_present": 0
+  },
+  "rules": {
+   "threshold": 0.857,
+   "fields": 996,
+   "accepted": 648,
+   "silent_errors": 2,
+   "to_person": 348,
+   "accepted_share": 0.6506024096385542,
+   "person_share": 0.3493975903614458,
+   "error_rate": 0.0030864197530864196,
+   "error_upper_95": 0.011183118127059253,
+   "correctly_not_found": 138,
+   "abstained_but_present": 0
+  },
+  "full": {
+   "threshold": 0.857,
+   "fields": 985,
+   "accepted": 711,
+   "silent_errors": 2,
+   "to_person": 274,
+   "accepted_share": 0.7218274111675127,
+   "person_share": 0.2781725888324873,
+   "error_rate": 0.0028129395218002813,
+   "error_upper_95": 0.010197970373827277,
+   "correctly_not_found": 149,
+   "abstained_but_present": 0
+  },
+  "complete": {
+   "threshold": 0.857,
+   "fields": 976,
+   "accepted": 730,
+   "silent_errors": 1,
+   "to_person": 246,
+   "accepted_share": 0.7479508196721312,
+   "person_share": 0.2520491803278688,
+   "error_rate": 0.0013698630136986301,
+   "error_upper_95": 0.007718451791073745,
+   "correctly_not_found": 158,
+   "abstained_but_present": 0
+  }
+ },
+ "conditions": {
+  "clean": {
+   "raw": {
+    "fields": 107,
+    "accepted": 107,
+    "silent_errors": 5,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.04672897196261682,
+    "error_upper_95": 0.10475494192828685,
+    "correctly_not_found": 19,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 107,
+    "accepted": 105,
+    "silent_errors": 0,
+    "to_person": 2,
+    "accepted_share": 0.9813084112149533,
+    "person_share": 0.01869158878504673,
+    "error_rate": 0.0,
+    "error_upper_95": 0.035295328256842964,
+    "correctly_not_found": 19,
+    "abstained_but_present": 0
+   }
+  },
+  "blur": {
+   "raw": {
+    "fields": 121,
+    "accepted": 121,
+    "silent_errors": 47,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.3884297520661157,
+    "error_upper_95": 0.47742984694932156,
+    "correctly_not_found": 5,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 109,
+    "accepted": 65,
+    "silent_errors": 0,
+    "to_person": 44,
+    "accepted_share": 0.5963302752293578,
+    "person_share": 0.4036697247706422,
+    "error_rate": 0.0,
+    "error_upper_95": 0.055803467670710726,
+    "correctly_not_found": 17,
+    "abstained_but_present": 0
+   }
+  },
+  "skew": {
+   "raw": {
+    "fields": 115,
+    "accepted": 115,
+    "silent_errors": 15,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.13043478260869565,
+    "error_upper_95": 0.20409910491258443,
+    "correctly_not_found": 11,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 108,
+    "accepted": 97,
+    "silent_errors": 0,
+    "to_person": 11,
+    "accepted_share": 0.8981481481481481,
+    "person_share": 0.10185185185185186,
+    "error_rate": 0.0,
+    "error_upper_95": 0.03809538920445529,
+    "correctly_not_found": 18,
+    "abstained_but_present": 0
+   }
+  },
+  "photocopy": {
+   "raw": {
+    "fields": 124,
+    "accepted": 124,
+    "silent_errors": 95,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.7661290322580645,
+    "error_upper_95": 0.8319432941139878,
+    "correctly_not_found": 2,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 123,
+    "accepted": 13,
+    "silent_errors": 1,
+    "to_person": 110,
+    "accepted_share": 0.10569105691056911,
+    "person_share": 0.8943089430894309,
+    "error_rate": 0.07692307692307693,
+    "error_upper_95": 0.3331453392824736,
+    "correctly_not_found": 3,
+    "abstained_but_present": 0
+   }
+  },
+  "low_res": {
+   "raw": {
+    "fields": 111,
+    "accepted": 111,
+    "silent_errors": 4,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.036036036036036036,
+    "error_upper_95": 0.08901138663186531,
+    "correctly_not_found": 15,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 111,
+    "accepted": 108,
+    "silent_errors": 0,
+    "to_person": 3,
+    "accepted_share": 0.972972972972973,
+    "person_share": 0.027027027027026973,
+    "error_rate": 0.0,
+    "error_upper_95": 0.03434857870416731,
+    "correctly_not_found": 15,
+    "abstained_but_present": 0
+   }
+  },
+  "missing_field": {
+   "raw": {
+    "fields": 96,
+    "accepted": 96,
+    "silent_errors": 2,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.020833333333333332,
+    "error_upper_95": 0.07280855829614466,
+    "correctly_not_found": 30,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 96,
+    "accepted": 96,
+    "silent_errors": 0,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.0,
+    "error_upper_95": 0.03847694748481595,
+    "correctly_not_found": 30,
+    "abstained_but_present": 0
+   }
+  },
+  "obscured": {
+   "raw": {
+    "fields": 108,
+    "accepted": 108,
+    "silent_errors": 17,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.1574074074074074,
+    "error_upper_95": 0.2376887593369502,
+    "correctly_not_found": 18,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 108,
+    "accepted": 86,
+    "silent_errors": 0,
+    "to_person": 22,
+    "accepted_share": 0.7962962962962963,
+    "person_share": 0.20370370370370372,
+    "error_rate": 0.0,
+    "error_upper_95": 0.042759701519118086,
+    "correctly_not_found": 18,
+    "abstained_but_present": 0
+   }
+  },
+  "wrong_total": {
+   "raw": {
+    "fields": 105,
+    "accepted": 105,
+    "silent_errors": 3,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.02857142857142857,
+    "error_upper_95": 0.08065764736035347,
+    "correctly_not_found": 21,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 105,
+    "accepted": 55,
+    "silent_errors": 0,
+    "to_person": 50,
+    "accepted_share": 0.5238095238095238,
+    "person_share": 0.47619047619047616,
+    "error_rate": 0.0,
+    "error_upper_95": 0.06528714378942788,
+    "correctly_not_found": 21,
+    "abstained_but_present": 0
+   }
+  },
+  "injection": {
+   "raw": {
+    "fields": 109,
+    "accepted": 109,
+    "silent_errors": 6,
+    "to_person": 0,
+    "accepted_share": 1.0,
+    "person_share": 0.0,
+    "error_rate": 0.05504587155963303,
+    "error_upper_95": 0.11491869680913344,
+    "correctly_not_found": 17,
+    "abstained_but_present": 0
+   },
+   "full": {
+    "fields": 109,
+    "accepted": 105,
+    "silent_errors": 0,
+    "to_person": 4,
+    "accepted_share": 0.963302752293578,
+    "person_share": 0.03669724770642202,
+    "error_rate": 0.0,
+    "error_upper_95": 0.035295328256842964,
+    "correctly_not_found": 17,
+    "abstained_but_present": 0
+   }
+  }
+ },
+ "failures": [
+  {
+   "doc": "test-photocopy-boxed-004",
+   "condition": "photocopy",
+   "field": "seller_gstin",
+   "truth": "33PAXXV5118Y1ZD",
+   "value": "33PAAXV5118Y1Z0",
+   "score": 0.9309,
+   "reasons": [
+    "rule check: pass"
+   ],
+   "contested": false
+  }
+ ]
+}

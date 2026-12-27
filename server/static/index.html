@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Patram Trust</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Patram Trust</h1>
+    <p>Reads an invoice, then says which answers you can use without checking.</p>
+  </div>
+  <div class="pick">
+    <label>Sample page <select id="sample"></select></label>
+    <label class="button" id="uploadLabel">Read my invoice<input type="file" id="upload" accept="image/*" hidden></label>
+  </div>
+</header>
+<main>
+  <figure><img id="page" alt="Invoice being read"><figcaption id="source"></figcaption></figure>
+  <section>
+    <p id="message" role="status"></p>
+    <div id="counts"></div>
+    <ul id="fields"></ul>
+    <button id="save" disabled>Download verified data</button>
+  </section>
+</main>
+<footer>
+  <label for="dial"><strong>Trust dial</strong> <span id="dialText"></span></label>
+  <div class="dial"><span>Accept more</span><input type="range" id="dial" min="0" max="1" step="0.005"><span>Check more</span></div>
+  <p id="tradeoff"></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
