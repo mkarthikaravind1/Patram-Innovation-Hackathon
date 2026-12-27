@@ -1,11 +1,5 @@
-transformers==4.57.6
-accelerate
-einops
-bitsandbytes
-datasets
+fastapi
+uvicorn
 pillow
 numpy
 matplotlib
-huggingface_hub
-fastapi
-uvicorn

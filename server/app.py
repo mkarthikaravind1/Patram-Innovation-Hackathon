@@ -50,9 +50,11 @@ def create_app(service):
     async def read(request: Request, threshold: float):
         if service.reader is None:
             raise HTTPException(503, "Uploads need the GPU server. Start it with --gpu.")
-        body = await request.body()
-        if len(body) > MAX_BYTES:
-            raise HTTPException(413, "Image is larger than 15 MB")
+        body = bytearray()
+        async for chunk in request.stream():
+            body += chunk
+            if len(body) > MAX_BYTES:
+                raise HTTPException(413, "Image is larger than 15 MB")
         try:
             original = Image.open(io.BytesIO(body))
             small = max(original.size) < 800

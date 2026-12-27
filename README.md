@@ -1,4 +1,4 @@
-# Patram Trust: zero silent errors on GST invoices
+# Patram Trust: knowing which invoice answers to trust
 
 Patram Innovision Hackathon, Track 3. Patram 1.5 reads an invoice, and every field comes back as **accept**, **review** or **abstain**, so uncertain answers are visible instead of silently approved.
 
@@ -20,13 +20,13 @@ pip install -r requirements.txt
 python scripts/evaluate.py
 ```
 
-To read all the pages again with Patram, use a GPU with 16 GB (tested on a T4 with 4-bit weights), accept the model's terms on Hugging Face and set `HF_TOKEN`. This takes about 2.5 hours and writes to a new folder:
+To read all the pages again with Patram, use a GPU with 16 GB (tested on a T4 with 4-bit weights), accept the model's terms on Hugging Face, set `HF_TOKEN` and run `pip install -r requirements-gpu.txt`. This takes about 2.5 hours and writes to a new folder:
 
 ```bash
 bash scripts/run_all.sh results_new
 ```
 
-To read your own invoice:
+To read your own invoice (needs the GPU setup):
 
 ```bash
 python scripts/read_one.py path/to/invoice.jpg
@@ -48,7 +48,8 @@ Open http://127.0.0.1:8000. The trust dial changes how cautious the system is an
 ## How results are counted
 - Thresholds are chosen on dev (the lowest that lets no wrong answer through there) and reported on test. What was fixed before scoring and what was added later is listed under Results.
 - "To person" includes both review and abstain, except fields that are truly absent and reported absent.
-- The 95% upper bound shows how high the true error rate could plausibly be.
+- The 95% upper bound (Wilson interval, per field) shows how high the true error rate could plausibly be. Fields on one page are not fully independent, so treat it as a guide.
+- On CORD, a value given where the benchmark has no label counts as wrong.
 
 ## Results
 Thresholds were tuned on 54 separate pages. None of the pages below were used for tuning.
@@ -76,7 +77,7 @@ What each step adds, on the 126 GST invoices:
 **What we learned:** trust comes from rules the document itself must satisfy, not from model confidence. GST invoices have a check digit and a sum, and errors fall to 0.1%. Receipts have only a weak sum rule, and errors stay at 8.1%.
 
 ### Known failures
-- One misread GSTIN happened to pass the check digit. About 1 in 36 random errors will.
+- One misread GSTIN happened to pass the check digit. For random errors, about 1 in 36 would.
 - On CORD, 8 of the 10 wrong answers are values Patram gave where the benchmark has no label. The other 2 are misreads.
 - Heavily photocopied pages are mostly sent to a person (10.6% accepted).
 - The GST invoices are synthetic and the handwriting is rendered from fonts, so real scans may behave differently.
@@ -87,6 +88,7 @@ The first five steps were fixed before the GST test set was scored. These were a
 - Nothing is accepted unless at least one rule passes on the page.
 - `2.430` is read as 2,430, and `23 - Jan - 2025` is read as a date.
 - Small images are enlarged before reading.
+- Impossible dates such as `2025-99-99` now fail the date check.
 
 Apart from the tax-line step, none of these changes any number above.
 
@@ -94,7 +96,7 @@ Apart from the tax-line step, none of these changes any number above.
 - `patram_trust/`: library (schemas and rules, reading, decisions, metrics, data)
 - `scripts/`: command-line steps
 - `server/`: web API (`app.py`), framework-free demo logic (`service.py`) and the page (`static/`)
-- `tests/`: run with `pytest`, no GPU needed; they use a simulated reader
+- `tests/`: `pip install -r requirements-dev.txt`, then `pytest`. No GPU needed; they use a simulated reader
 
 ## AI assistance
 AI tools assisted with coding and documentation. Patram 1.5 does all the document reading.

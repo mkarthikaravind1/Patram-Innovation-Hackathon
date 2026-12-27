@@ -47,3 +47,7 @@ def test_dial_and_check():
     loose, strict = (c.get(f"/api/tradeoff?threshold={t}").json()["full"] for t in (0, 0.99))
     assert loose["accepted_share"] > strict["accepted_share"]
     assert c.post("/api/check", json={"seller_gstin": "27AAPFU0939F1ZV"}).json()["rules"]["seller_gstin"] == "pass"
+
+
+def test_oversized_upload_is_refused():
+    assert client(FakeReader({})).post("/api/read?threshold=0.5", content=b"0" * 15_000_001).status_code == 413

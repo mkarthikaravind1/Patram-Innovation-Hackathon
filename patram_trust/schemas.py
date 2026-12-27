@@ -97,6 +97,13 @@ class Schema:
         return {f: self.normalisers[f](raw.get(f)) for f in self.fields}
 
 
+def _is_iso_date(v):
+    try:
+        return datetime.strptime(v, "%Y-%m-%d").date().isoformat() == v
+    except ValueError:
+        return False
+
+
 def _number(v):
     try:
         return float(v)
@@ -111,7 +118,7 @@ def gst_rules(v):
             out[f] = PASS if valid_gstin(v[f]) else FAIL
     if v["seller_gstin"] and v["seller_gstin"] == v["buyer_gstin"]:
         out["seller_gstin"] = out["buyer_gstin"] = FAIL
-    if v["invoice_date"] is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v["invoice_date"]):
+    if v["invoice_date"] is not None and not _is_iso_date(v["invoice_date"]):
         out["invoice_date"] = FAIL
 
     money = ("taxable_value", "cgst", "sgst", "igst", "total")

@@ -241,3 +241,8 @@ def test_multi_rate_truth_adds_up():
     assert {p["truth"]["igst"] is None for p in pages} == {True, False}
     for p in pages:
         assert set(GST.rules(GST.normalise(p["truth"])).values()) & {"pass", "unknown"} and "fail" not in GST.rules(GST.normalise(p["truth"])).values()
+
+
+def test_impossible_dates_fail():
+    for text, state in [("2025-99-99", "fail"), ("31/02/2026", "fail"), ("28/02/2026", "unknown")]:
+        assert GST.rules(GST.normalise({"invoice_date": text}))["invoice_date"] == state
